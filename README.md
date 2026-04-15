@@ -188,7 +188,7 @@ src/
 
 ## OSCAR Integration
 
-The app integrates with the [WMO OSCAR/Space](https://space.oscar.wmo.int/) (Observing Systems Capability Analysis and Review Tool) API to provide instrument and mission data for environmental and meteorological satellites. No API key is required.
+The app integrates with the [WMO OSCAR/Space](https://space.oscar.wmo.int/) (Observing Systems Capability Analysis and Review Tool) [API](https://space.oscar.wmo.int/apidoc/) to provide instrument and mission data for environmental and meteorological satellites. No API key is required.
 
 - **~1,025 satellites** with mission descriptions, agency info, status, orbit type, and onboard instruments
 - Data is fetched in paginated batches (30 per page) and stored in SQLite
