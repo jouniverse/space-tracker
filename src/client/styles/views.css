@@ -1,0 +1,490 @@
+/* ═══════════════════════════════════════════════════════
+   View-specific Layout Styles
+   ═══════════════════════════════════════════════════════ */
+
+/* ── App Shell ────────────────────────────────────────── */
+#app {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ── Sidebar ──────────────────────────────────────────── */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 280px;
+  height: 100%;
+  background: var(--color-surface-container-low);
+  border-right: 1px solid rgba(60, 73, 76, 0.2);
+  z-index: 40;
+  flex-shrink: 0;
+}
+
+/* ── Main Content ─────────────────────────────────────── */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  position: relative;
+  height: 100%;
+}
+
+/* ── Top Bar ──────────────────────────────────────────── */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1.5rem;
+  height: 56px;
+  background: rgba(12, 20, 29, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 30;
+  flex-shrink: 0;
+}
+
+.top-bar-brand {
+  font-family: var(--font-headline);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-primary);
+}
+
+.top-bar-nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.top-bar-nav a {
+  font-family: var(--font-headline);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--color-outline);
+  text-decoration: none;
+  padding-bottom: 0.25rem;
+  border-bottom: 2px solid transparent;
+  transition: all 0.15s;
+}
+.top-bar-nav a:hover,
+.top-bar-nav a.active {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+}
+
+/* ── View Container ───────────────────────────────────── */
+.view-container {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Bottom Telemetry Bar ─────────────────────────────── */
+.telemetry-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 1.5rem;
+  height: 36px;
+  background: var(--color-surface-container-low);
+  border-top: 1px solid rgba(60, 73, 76, 0.15);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  color: var(--color-outline);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  z-index: 30;
+  flex-shrink: 0;
+}
+
+/* ── Cesium Container Override ─────────────────────────── */
+#cesium-container {
+  height: 100% !important;
+}
+#cesium-container .cesium-viewer,
+#cesium-container .cesium-viewer-cesiumWidgetContainer,
+#cesium-container .cesium-widget,
+#cesium-container .cesium-widget canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ── Map Canvas Background (dark when panning beyond tiles) ── */
+#map-canvas {
+  background: var(--color-surface);
+}
+
+/* ── Right Panel (satellite list / info) ──────────────── */
+.right-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 340px;
+  height: 100%;
+  background: rgba(20, 28, 38, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-left: 1px solid rgba(60, 73, 76, 0.15);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.25s ease;
+}
+.right-panel.collapsed {
+  transform: translateX(100%);
+}
+
+/* ── Map Controls Overlay ─────────────────────────────── */
+.map-controls {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  z-index: 15;
+}
+.map-controls button {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(20, 28, 38, 0.9);
+  border: 1px solid rgba(60, 73, 76, 0.2);
+  color: var(--color-on-surface-variant);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.map-controls button:hover {
+  color: var(--color-primary);
+  background: rgba(20, 28, 38, 1);
+}
+
+/* ── Satellite List ───────────────────────────────────── */
+.sat-list {
+  flex: 1;
+  overflow-y: auto;
+}
+.sat-list-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 1rem;
+  cursor: pointer;
+  transition: background 0.1s;
+  border-left: 3px solid transparent;
+}
+.sat-list-item:hover {
+  background: var(--color-surface-container-high);
+}
+.sat-list-item.selected {
+  background: var(--color-surface-container-high);
+  border-left-color: var(--color-primary);
+}
+.sat-list-item .sat-name {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--color-on-surface);
+  text-transform: uppercase;
+}
+.sat-list-item .sat-meta {
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  color: var(--color-outline);
+}
+.sat-dot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+}
+.sat-dot-payload { background: var(--color-primary); }
+.sat-dot-rocket  { background: var(--color-secondary); }
+.sat-dot-debris  { background: var(--color-outline); }
+
+/* ── Panel Toggle Button ──────────────────────────────── */
+.panel-toggle-btn {
+  display: flex;
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 25;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  background: rgba(20, 28, 38, 0.9);
+  border: 1px solid rgba(60, 73, 76, 0.3);
+  color: var(--color-on-surface-variant);
+  cursor: pointer;
+  transition: right 0.25s ease, color 0.15s, background 0.15s;
+}
+.panel-toggle-btn:hover {
+  color: var(--color-primary);
+  background: rgba(20, 28, 38, 1);
+}
+
+/* On desktop: position toggle button just left of the right panel */
+@media (min-width: 1025px) and (pointer: fine), (min-width: 1367px) {
+  .panel-toggle-btn {
+    right: calc(340px + 0.5rem);
+  }
+  .right-panel.collapsed ~ .panel-toggle-btn {
+    right: 0.75rem;
+  }
+}
+
+/* Panel header padding to avoid toggle button overlap */
+.right-panel > div:first-child {
+  padding-right: 4rem;
+}
+
+/* ── Info Overlay (selected satellite) ────────────────── */
+.info-overlay {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  width: 300px;
+  z-index: 15;
+  pointer-events: none;
+}
+.info-overlay > * {
+  pointer-events: auto;
+}
+
+/* ── Globe Home Button ────────────────────────────────── */
+.globe-home-btn {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  z-index: 15;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(20, 28, 38, 0.9);
+  border: 1px solid rgba(60, 73, 76, 0.2);
+  color: var(--color-on-surface-variant);
+  font-size: 1.1rem;
+  transition: all 0.15s;
+}
+.globe-home-btn:hover {
+  color: var(--color-primary);
+  background: rgba(20, 28, 38, 1);
+}
+
+/* ── Mobile Bottom Nav ────────────────────────────────── */
+.mobile-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  background: var(--color-surface-container-low);
+  border-top: 1px solid rgba(60, 73, 76, 0.2);
+  z-index: 50;
+}
+.mobile-nav-items {
+  display: flex;
+  height: 100%;
+}
+.mobile-nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.125rem;
+  color: var(--color-outline);
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+.mobile-nav-item:hover,
+.mobile-nav-item.active {
+  color: var(--color-primary);
+}
+
+/* ── Responsive ───────────────────────────────────────── */
+/* Portrait phones/tablets (≤1024px) + landscape iPads (coarse pointer ≤1366px) */
+@media (max-width: 1024px), (pointer: coarse) and (max-width: 1366px) {
+  /* Fix viewport expansion: pin layout to screen */
+  #app {
+    position: fixed;
+    inset: 0;
+    height: auto;
+  }
+  .sidebar {
+    display: none;
+  }
+  .right-panel {
+    width: 100%;
+    border-left: none;
+    transition: transform 0.25s ease;
+  }
+  .right-panel.collapsed {
+    transform: translateX(100%);
+  }
+  .mobile-nav {
+    display: block;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .telemetry-bar {
+    display: none;
+  }
+  .top-bar-nav {
+    display: none;
+  }
+  .info-overlay {
+    width: calc(100% - 5rem);
+  }
+
+  /* Title bar: fit brand + search + tracked count */
+  .top-bar {
+    padding: 0 0.5rem;
+  }
+  .top-bar-brand {
+    font-size: 0.8125rem;
+    flex-shrink: 0;
+  }
+  #search-input {
+    width: 140px !important;
+    font-size: 0.625rem;
+  }
+  .top-bar .gap-6 {
+    gap: 0.5rem;
+  }
+  .top-bar .gap-4 {
+    gap: 0.375rem;
+  }
+
+  /* Globe home button above mobile nav */
+  .globe-home-btn {
+    bottom: calc(56px + 1rem);
+  }
+  /* Map controls above mobile nav */
+  .map-controls {
+    bottom: calc(56px + 1rem);
+  }
+}
+
+/* ── Globe Hover Tooltip ──────────────────────────────── */
+.globe-tooltip {
+  position: absolute;
+  pointer-events: none;
+  z-index: 25;
+  background: rgba(12, 20, 29, 0.92);
+  border: 1px solid rgba(0, 219, 231, 0.3);
+  padding: 0.25rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  color: var(--color-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+/* ── Leaflet Satellite Hover Tooltip ──────────────────── */
+.sat-hover-tooltip {
+  background: rgba(12, 20, 29, 0.92) !important;
+  border: 1px solid rgba(0, 219, 231, 0.3) !important;
+  color: var(--color-primary) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 0.625rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.25rem 0.5rem !important;
+  box-shadow: none !important;
+}
+.sat-hover-tooltip::before {
+  border-top-color: rgba(0, 219, 231, 0.3) !important;
+}
+
+/* ── OSCAR Instruments Panel ──────────────────────────── */
+.oscar-panel {
+  border-left: 2px solid rgba(0, 219, 231, 0.15);
+}
+
+.oscar-panel-header:hover .oscar-chevron {
+  color: var(--color-primary);
+}
+
+.oscar-badge {
+  display: inline-block;
+  font-size: 0.5rem;
+  letter-spacing: 0.06em;
+  padding: 0.1rem 0.35rem;
+  border: 1px solid rgba(0, 219, 231, 0.25);
+  border-radius: 2px;
+  color: var(--color-primary);
+  opacity: 0.6;
+  margin-left: 0.5rem;
+  vertical-align: middle;
+}
+
+.oscar-meta {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+
+.oscar-meta > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.oscar-label {
+  font-size: 0.5rem;
+  letter-spacing: 0.04em;
+}
+
+.oscar-value {
+  font-size: 0.75rem;
+}
+
+.oscar-description {
+  font-size: 0.625rem;
+  line-height: 1.5;
+  opacity: 0.6;
+  margin-bottom: 0.75rem;
+}
+
+.oscar-instruments-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.625rem;
+}
+
+.oscar-instruments-table th {
+  font-size: 0.5rem;
+  letter-spacing: 0.04em;
+  text-align: left;
+  padding: 0.35rem 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.oscar-instruments-table td {
+  font-size: 0.625rem;
+  padding: 0.3rem 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  color: var(--color-text-muted);
+}
+
+.oscar-instruments-table tr:hover td {
+  background: rgba(0, 219, 231, 0.03);
+}
+
+.oscar-footnote {
+  font-size: 0.5rem;
+  opacity: 0.4;
+  margin-top: 0.75rem;
+  text-align: right;
+}

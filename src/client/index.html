@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>SPACE_TRACKER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Roboto+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/base.css" />
+  <link rel="stylesheet" href="./styles/views.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+  <div id="app">
+    <!-- Scanline overlay -->
+    <div class="scanlines"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="p-6">
+        <div class="flex items-center gap-3 mb-4">
+          <div style="width:32px;height:32px;background:rgba(0,219,231,0.15);display:flex;align-items:center;justify-content:center;">
+            <span class="material-symbols-outlined text-primary" style="font-size:20px;">radar</span>
+          </div>
+          <div>
+            <h1 class="font-mono text-primary" style="font-size:0.8125rem;font-weight:900;letter-spacing:0.12em;">ORBITAL_SENTINEL</h1>
+            <p class="font-mono text-dim" style="font-size:0.5625rem;letter-spacing:-0.02em;">TRACKING_ACTIVE</p>
+          </div>
+        </div>
+
+        <nav id="sidebar-nav">
+          <a class="nav-item active" href="#/map" data-view="map">
+            <span class="material-symbols-outlined" style="font-size:18px;">radar</span>
+            <span>MAP_2D</span>
+          </a>
+          <a class="nav-item" href="#/globe" data-view="globe">
+            <span class="material-symbols-outlined" style="font-size:18px;">language</span>
+            <span>GLOBE_3D</span>
+          </a>
+          <a class="nav-item" href="#/details" data-view="details">
+            <span class="material-symbols-outlined" style="font-size:18px;">terminal</span>
+            <span>DETAILS</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="mt-auto p-6">
+        <!-- System status -->
+        <div class="card-recessed p-3 ghost-border mb-4">
+          <p class="font-mono text-dim text-label-sm mb-2">SYSTEM_STATUS</p>
+          <div style="height:4px;background:var(--color-surface-container-high);width:100%;">
+            <div id="status-bar" style="height:100%;background:var(--color-tertiary);width:0%;transition:width 0.5s;"></div>
+          </div>
+          <div class="flex justify-between" style="margin-top:4px;">
+            <span id="status-pct" class="font-mono text-tertiary" style="font-size:0.5625rem;">—</span>
+            <span id="status-label" class="font-mono text-dim" style="font-size:0.5625rem;">LOADING</span>
+          </div>
+        </div>
+
+        <!-- Observer location -->
+        <div class="card-recessed p-3 ghost-border">
+          <p class="font-mono text-dim text-label-sm mb-2">OBSERVER</p>
+          <div id="observer-display" class="font-mono text-primary" style="font-size:0.6875rem;">
+            NOT SET
+          </div>
+          <button class="btn-tactical w-full" style="margin-top:0.5rem;padding:0.375rem;" id="btn-set-observer">
+            <span class="material-symbols-outlined" style="font-size:14px;">my_location</span>
+            SET_LOCATION
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main content area -->
+    <div class="main-content">
+      <!-- Top bar -->
+      <header class="top-bar">
+        <div class="flex items-center gap-6">
+          <span class="top-bar-brand">SPACE_TRACKER</span>
+          <nav class="top-bar-nav" id="top-nav">
+            <a href="#/map" class="active" data-view="map">MAP_2D</a>
+            <a href="#/globe" data-view="globe">GLOBE_3D</a>
+          </nav>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="relative">
+            <span class="material-symbols-outlined absolute text-dim" style="left:8px;top:50%;transform:translateY(-50%);font-size:16px;">search</span>
+            <input
+              id="search-input"
+              class="input-field"
+              style="padding-left:32px;width:220px;"
+              placeholder="SEARCH_SATELLITE..."
+              type="text"
+            />
+          </div>
+          <div class="font-mono text-dim" style="font-size:0.625rem;">
+            <span id="sat-count">—</span> TRACKED
+          </div>
+        </div>
+      </header>
+
+      <!-- View container (map, globe, details rendered here) -->
+      <div class="view-container" id="view-container">
+        <!-- Loading state -->
+        <div id="loading-screen" class="flex items-center justify-center h-full" style="flex-direction:column;gap:1rem;">
+          <span class="material-symbols-outlined text-primary animate-pulse-glow" style="font-size:48px;">satellite_alt</span>
+          <p class="font-mono text-primary text-label-md">INITIALIZING_SYSTEMS<span class="animate-blink">_</span></p>
+          <p id="loading-status" class="font-mono text-dim text-label-sm">CONNECTING TO BACKEND...</p>
+        </div>
+      </div>
+
+      <!-- Bottom telemetry bar with time controls -->
+      <div class="telemetry-bar">
+        <div class="flex items-center gap-2">
+          <button id="btn-time-play" class="time-btn" title="Play/Pause">
+            <span class="material-symbols-outlined" style="font-size:16px;">pause</span>
+          </button>
+          <button id="btn-time-slower" class="time-btn" title="Slower">
+            <span class="material-symbols-outlined" style="font-size:16px;">fast_rewind</span>
+          </button>
+          <span class="text-secondary font-mono" style="min-width:3rem;text-align:center;" id="telem-speed">1X</span>
+          <button id="btn-time-faster" class="time-btn" title="Faster">
+            <span class="material-symbols-outlined" style="font-size:16px;">fast_forward</span>
+          </button>
+          <button id="btn-time-now" class="time-btn" title="Reset to now" style="margin-left:0.25rem;">
+            <span class="font-mono" style="font-size:0.5625rem;">NOW</span>
+          </button>
+          <span class="text-dim" style="margin-left:0.5rem;">EPOCH:</span>
+          <span id="telem-time" class="text-primary font-mono">—</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <span>SATS: <span id="telem-sats" class="text-primary">—</span></span>
+          <span>TLE_AGE: <span id="telem-tle-age" class="text-tertiary">—</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile bottom nav -->
+    <nav class="mobile-nav">
+      <div class="mobile-nav-items">
+        <a class="mobile-nav-item active" href="#/map" data-view="map">
+          <span class="material-symbols-outlined" style="font-size:20px;">radar</span>
+          MAP
+        </a>
+        <a class="mobile-nav-item" href="#/globe" data-view="globe">
+          <span class="material-symbols-outlined" style="font-size:20px;">language</span>
+          GLOBE
+        </a>
+        <a class="mobile-nav-item" href="#/details" data-view="details">
+          <span class="material-symbols-outlined" style="font-size:20px;">terminal</span>
+          DETAILS
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

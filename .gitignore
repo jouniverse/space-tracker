@@ -1,0 +1,19 @@
+.vscode/
+.cursor/
+
+freezer/
+notes/
+
+.DS_Store
+
+imgs/extra-imgs/
+
+src/node_modules/
+src/dist/
+src/data/
+
+# Environment variables
+src/.env
+.env
+
+.env
